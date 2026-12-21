@@ -58,7 +58,11 @@ local function loadPlayer(player)
 	end
 
 	local profile
-	if type(data) == "table" and data.SchemaVersion == GameConfig.SchemaVersion then
+	if type(data) == "table" and data.SchemaVersion ~= GameConfig.SchemaVersion then
+		player:Kick("Your character data needs an update. Please contact the game developers.")
+		warn("Unsupported character schema for", player.UserId, data.SchemaVersion)
+		return
+	elseif type(data) == "table" and data.SchemaVersion == GameConfig.SchemaVersion then
 		profile = data
 		profile.Traits = type(profile.Traits) == "table" and profile.Traits or CharacterGenerator.Generate()
 		profile.Age = math.max(0, tonumber(profile.Age) or GameConfig.StartingAge)
