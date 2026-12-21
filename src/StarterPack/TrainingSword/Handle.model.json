@@ -1,0 +1,9 @@
+{
+  "ClassName": "Part",
+  "Properties": {
+    "Size": [1, 4, 1],
+    "CanCollide": false,
+    "Massless": true,
+    "Material": "Metal"
+  }
+}
