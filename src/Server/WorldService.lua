@@ -33,7 +33,6 @@ function WorldService.Initialize()
 		spawn.AllowTeamChangeOnTouch = false
 		spawn.Position = kingdom.Position + Vector3.new(0, 1, 0)
 		spawn.Parent = folder
-
 		spawnLocations[kingdom.Name] = spawn
 
 		local label = Instance.new("BillboardGui")
@@ -62,6 +61,9 @@ function WorldService.AssignSpawn(player, kingdomName)
 	end
 
 	player.RespawnLocation = spawn
+	if player.Character then
+		player.Character:PivotTo(spawn.CFrame + Vector3.new(0, 4, 0))
+	end
 end
 
 return WorldService
